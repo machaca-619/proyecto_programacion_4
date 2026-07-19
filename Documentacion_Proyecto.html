@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="Generator" content="Microsoft Word">
+<style>
+  body {
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 11pt;
+    color: #1a1a1a;
+    margin: 2.5cm;
+    line-height: 1.5;
+  }
+  h1 { font-size: 24pt; color: #0F4C81; text-align: center; margin-bottom: 4pt; }
+  h2 { font-size: 16pt; color: #0F4C81; border-bottom: 2px solid #0F4C81; padding-bottom: 4pt; margin-top: 24pt; }
+  h3 { font-size: 13pt; color: #00695C; margin-top: 14pt; margin-bottom: 4pt; }
+  h4 { font-size: 11pt; color: #5C6BC0; margin-top: 10pt; margin-bottom: 2pt; }
+  .subtitulo { text-align: center; color: #666; font-size: 12pt; margin-bottom: 20pt; }
+  .fecha { text-align: center; color: #888; font-size: 10pt; }
+  table { border-collapse: collapse; width: 100%; margin: 10pt 0; font-size: 10pt; }
+  th { background-color: #0F4C81; color: white; padding: 7pt 10pt; text-align: left; }
+  td { border: 1px solid #ccc; padding: 6pt 10pt; vertical-align: top; }
+  tr:nth-child(even) td { background-color: #f5f7fa; }
+  .badge {
+    display: inline-block;
+    padding: 2pt 8pt;
+    border-radius: 10pt;
+    font-size: 9pt;
+    font-weight: bold;
+    color: white;
+  }
+  .badge-admin    { background-color: #0F4C81; }
+  .badge-medico   { background-color: #00695C; }
+  .badge-secr     { background-color: #5C6BC0; }
+  .badge-paciente { background-color: #48B5A3; }
+  .badge-fix      { background-color: #c62828; }
+  .badge-ref      { background-color: #2e7d32; }
+  .box {
+    background: #f5f7fa;
+    border-left: 4px solid #0F4C81;
+    padding: 10pt 14pt;
+    margin: 10pt 0;
+    border-radius: 4pt;
+  }
+  .box-verde   { border-left-color: #00695C; }
+  .box-morado  { border-left-color: #5C6BC0; }
+  .box-teal    { border-left-color: #48B5A3; }
+  ul { margin: 4pt 0 8pt 18pt; }
+  li { margin-bottom: 3pt; }
+  .seccion-page { page-break-before: always; }
+  .toc li { margin-bottom: 6pt; }
+  code {
+    font-family: Consolas, monospace;
+    background: #eef2f7;
+    padding: 1pt 4pt;
+    border-radius: 3pt;
+    font-size: 9.5pt;
+  }
+  .flujo {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6pt;
+    padding: 10pt 16pt;
+    margin: 8pt 0;
+  }
+  .flujo-paso {
+    display: flex;
+    margin-bottom: 4pt;
+  }
+  .numero {
+    background: #0F4C81;
+    color: white;
+    border-radius: 50%;
+    width: 20pt;
+    height: 20pt;
+    text-align: center;
+    line-height: 20pt;
+    font-size: 9pt;
+    font-weight: bold;
+    margin-right: 8pt;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div style="text-align:center; margin-top: 80pt; margin-bottom: 60pt;">
+  <div style="font-size:36pt; font-weight:bold; color:#0F4C81;">🏥 Sistema de Gestión</div>
+  <div style="font-size:28pt; font-weight:bold; color:#0F4C81;">de Consultorio Médico</div>
+  <br><br>
+  <div style="font-size:14pt; color:#48B5A3; font-weight:bold;">Documentación Técnica y Funcional</div>
+  <br>
+  <div style="font-size:11pt; color:#666;">Aplicación Móvil / Web — Flutter + Firebase</div>
+  <br><br>
+  <div style="font-size:10pt; color:#999;">Versión 1.0 &nbsp;|&nbsp; Junio 2026</div>
+</div>
+
+<div style="page-break-before: always;"></div>
+
+<!-- ÍNDICE -->
+<h2>Índice de Contenidos</h2>
+<ol class="toc">
+  <li><a href="#resumen">Resumen del Sistema</a></li>
+  <li><a href="#tecnologias">Tecnologías Utilizadas</a></li>
+  <li><a href="#arquitectura">Arquitectura del Proyecto</a></li>
+  <li><a href="#base-datos">Estructura de la Base de Datos</a></li>
+  <li><a href="#roles">Roles de Usuario</a></li>
+  <li><a href="#historias">Historias de Usuario y Funcionamiento</a>
+    <ul>
+      <li>6.1 Autenticación (Login y Registro)</li>
+      <li>6.2 Módulo Administrador</li>
+      <li>6.3 Módulo Secretaria</li>
+      <li>6.4 Módulo Médico</li>
+      <li>6.5 Módulo Paciente</li>
+      <li>6.6 Notificaciones</li>
+      <li>6.7 Mi Perfil</li>
+    </ul>
+  </li>
+  <li><a href="#flujos">Flujos Principales del Sistema</a></li>
+  <li><a href="#bugs">Correcciones y Mejoras Aplicadas</a></li>
+</ol>
+
+<div class="seccion-page"></div>
+
+<!-- 1. RESUMEN -->
+<h2 id="resumen">1. Resumen del Sistema</h2>
+
+<div class="box">
+  El <strong>Sistema de Gestión de Consultorio Médico</strong> es una aplicación móvil y web desarrollada en Flutter con backend en Firebase Firestore. Permite gestionar de manera digital las citas médicas, historiales clínicos, horarios de médicos y notificaciones de un consultorio médico con múltiples especialidades.
+</div>
+
+<h3>Objetivo Principal</h3>
+<p>Digitalizar y automatizar el proceso de agendamiento de citas médicas, eliminando el papeleo y centralizar la información clínica de los pacientes en tiempo real.</p>
+
+<h3>Características Destacadas</h3>
+<ul>
+  <li>4 roles de usuario diferenciados con acceso controlado a funciones específicas</li>
+  <li>Gestión de horarios de médicos con detección automática de disponibilidad</li>
+  <li>Historial clínico digital vinculado a cada consulta completada</li>
+  <li>Sistema de notificaciones en tiempo real al cambiar el estado de una cita</li>
+  <li>Trazabilidad completa de cambios de estado en cada cita</li>
+  <li>Disponible en Android, iOS y Web</li>
+</ul>
+
+<div class="seccion-page"></div>
+
+<!-- 2. TECNOLOGÍAS -->
+<h2 id="tecnologias">2. Tecnologías Utilizadas</h2>
+
+<table>
+  <tr><th>Componente</th><th>Tecnología</th><th>Versión</th><th>Propósito</th></tr>
+  <tr><td>Framework UI</td><td>Flutter</td><td>SDK ^3.10.3</td><td>Interfaz multiplataforma (Android, iOS, Web, Windows)</td></tr>
+  <tr><td>Lenguaje</td><td>Dart</td><td>3.x</td><td>Lógica de la aplicación</td></tr>
+  <tr><td>Base de Datos</td><td>Firebase Firestore</td><td>^6.0.0</td><td>Base de datos NoSQL en tiempo real</td></tr>
+  <tr><td>Backend</td><td>Firebase Core</td><td>^4.2.1</td><td>Inicialización de Firebase</td></tr>
+  <tr><td>Analítica</td><td>Firebase Analytics</td><td>^12.4.3</td><td>Métricas de uso</td></tr>
+  <tr><td>Encriptación</td><td>Crypto (SHA-256)</td><td>^3.0.7</td><td>Hash de contraseñas</td></tr>
+  <tr><td>Iconos</td><td>Cupertino Icons</td><td>^1.0.8</td><td>Iconografía iOS</td></tr>
+</table>
+
+<div class="box box-verde">
+  <strong>Nota de seguridad:</strong> La autenticación es personalizada. Las contraseñas se almacenan como hash SHA-256 en Firestore. No se usa Firebase Authentication — el control de acceso es a través de documentos en la colección <code>usuarios</code>.
+</div>
+
+<div class="seccion-page"></div>
+
+<!-- 3. ARQUITECTURA -->
+<h2 id="arquitectura">3. Arquitectura del Proyecto</h2>
+
+<h3>Estructura de Carpetas</h3>
+<pre style="background:#f0f4f8; padding:12pt; border-radius:6pt; font-family:Consolas,monospace; font-size:9pt; line-height:1.6;">
+lib/
+├── main.dart                        ← Punto de entrada, inicializa Firebase y seed
+├── login_screen.dart                ← Pantalla de inicio de sesión
+├── register_screen.dart             ← Pantalla de registro (solo pacientes)
+├── home_admin.dart                  ← Panel del Administrador
+├── home_medico.dart                 ← Panel del Médico
+├── home_secretaria.dart             ← Panel de la Secretaria
+├── home_paciente.dart               ← Panel del Paciente
+│
+├── config/
+│   └── app_colors.dart              ← Paleta de colores de la app
+│
+├── models/                          ← Modelos de datos (fromMap / toMap)
+│   ├── usuario_model.dart
+│   ├── cita_model.dart
+│   ├── medico_model.dart
+│   ├── paciente_model.dart
+│   ├── especialidad_model.dart
+│   ├── horario_medico_model.dart
+│   ├── historial_medico_model.dart
+│   ├── entrada_historial_model.dart
+│   ├── notificacion_model.dart
+│   └── rol_model.dart
+│
+├── services/                        ← Lógica de negocio y acceso a Firestore
+│   ├── auth_service.dart            ← Login, registro, permisos
+│   ├── cita_service.dart            ← CRUD de citas
+│   ├── medico_service.dart          ← Gestión de médicos
+│   ├── paciente_service.dart        ← Gestión de pacientes
+│   ├── horario_service.dart         ← Horarios y disponibilidad
+│   ├── historial_service.dart       ← Historial clínico
+│   ├── notificacion_service.dart    ← Notificaciones en tiempo real
+│   ├── especialidad_service.dart    ← Especialidades médicas
+│   ├── rol_service.dart             ← Roles y permisos
+│   ├── trazabilidad_service.dart    ← Auditoría de cambios
+│   └── firestore_seed_service.dart  ← Datos iniciales del sistema
+│
+├── screens/                         ← Pantallas por módulo
+│   ├── admin/
+│   ├── medico/
+│   ├── secretaria/
+│   └── paciente/
+│
+├── widgets/                         ← Componentes reutilizables
+│   ├── cita_card.dart
+│   ├── estado_chip.dart
+│   ├── menu_opcion_card.dart
+│   ├── campana_notificaciones.dart
+│   ├── entrada_historial_card.dart
+│   ├── busqueda_paciente_widget.dart
+│   └── empty_state_widget.dart
+│
+└── utils/                           ← Utilidades
+    ├── app_date_utils.dart          ← Formateo de fechas
+    └── firestore_utils.dart         ← Parseo de Timestamps
+</pre>
+
+<h3>Patrón de Arquitectura</h3>
+<p>El proyecto sigue una arquitectura de <strong>3 capas</strong>:</p>
+<table>
+  <tr><th>Capa</th><th>Responsabilidad</th><th>Archivos</th></tr>
+  <tr><td><strong>Presentación</strong></td><td>Interfaz visual, gestión de estado UI</td><td><code>screens/</code>, <code>widgets/</code>, <code>home_*.dart</code></td></tr>
+  <tr><td><strong>Negocio</strong></td><td>Lógica de la aplicación, reglas de negocio</td><td><code>services/</code></td></tr>
+  <tr><td><strong>Datos</strong></td><td>Modelos y acceso a Firestore</td><td><code>models/</code>, Firebase Firestore</td></tr>
+</table>
+
+<div class="seccion-page"></div>
+
+<!-- 4. BASE DE DATOS -->
+<h2 id="base-datos">4. Estructura de la Base de Datos (Firestore)</h2>
+
+<p>Firebase Firestore es una base de datos NoSQL orientada a documentos. El sistema usa las siguientes colecciones:</p>
+
+<h3>Colecciones Principales</h3>
+
+<table>
+  <tr><th>Colección</th><th>Descripción</th><th>Campos Principales</th></tr>
+  <tr>
+    <td><code>usuarios</code></td>
+    <td>Todos los usuarios del sistema</td>
+    <td>nombre, apellido, email, telefono, password_hash, id_rol, estado_cuenta</td>
+  </tr>
+  <tr>
+    <td><code>roles</code></td>
+    <td>Roles disponibles del sistema</td>
+    <td>nombre, descripcion (IDs: administrador, medico, secretaria, paciente)</td>
+  </tr>
+  <tr>
+    <td><code>permisos</code></td>
+    <td>Permisos individuales de acciones</td>
+    <td>nombre, codigo_accion (ej: gestionar_usuarios, ver_mis_citas)</td>
+  </tr>
+  <tr>
+    <td><code>detalle_permiso_rol</code></td>
+    <td>Relación N:M entre roles y permisos</td>
+    <td>id_rol, id_permiso</td>
+  </tr>
+  <tr>
+    <td><code>pacientes</code></td>
+    <td>Perfil médico del paciente</td>
+    <td>id_usuario, contacto_emergencia, fecha_nacimiento, tipo_sangre</td>
+  </tr>
+  <tr>
+    <td><code>medicos</code></td>
+    <td>Perfil profesional del médico</td>
+    <td>id_usuario, id_especialidad, nro_matricula</td>
+  </tr>
+  <tr>
+    <td><code>secretarias</code></td>
+    <td>Perfil de secretaria</td>
+    <td>id_usuario</td>
+  </tr>
+  <tr>
+    <td><code>especialidades</code></td>
+    <td>Especialidades médicas disponibles</td>
+    <td>nombre, descripcion</td>
+  </tr>
+  <tr>
+    <td><code>horarios_medico</code></td>
+    <td>Bloques de horario por médico y día</td>
+    <td>id_medico, dia_semana (1=Lun…7=Dom), hora_inicio, hora_fin, estado</td>
+  </tr>
+  <tr>
+    <td><code>citas</code></td>
+    <td>Citas médicas del sistema</td>
+    <td>id_paciente, id_medico, id_especialidad, id_estado, fecha_hora_inicio, fecha_hora_fin, motivo_consulta, nombre_paciente, nombre_medico, resultado_consulta</td>
+  </tr>
+  <tr>
+    <td><code>trazabilidad_citas</code></td>
+    <td>Historial de cambios de estado de citas</td>
+    <td>id_cita, id_usuario, estado_anterior, estado_nuevo, motivo_cambio, fecha_cambio</td>
+  </tr>
+  <tr>
+    <td><code>historial_medico</code></td>
+    <td>Expediente médico del paciente</td>
+    <td>id_paciente, id_usuario</td>
+  </tr>
+  <tr>
+    <td><code>entrada_historial</code></td>
+    <td>Cada consulta registrada en el historial</td>
+    <td>id_historial, id_cita, id_medico, diagnostico, tratamiento, notas, fecha</td>
+  </tr>
+  <tr>
+    <td><code>notificaciones</code></td>
+    <td>Notificaciones del sistema</td>
+    <td>id_usuario, id_cita, titulo, mensaje, tipo, leido, enviada_en</td>
+  </tr>
+  <tr>
+    <td><code>estado_cita</code></td>
+    <td>Catálogo de estados de cita</td>
+    <td>nombre (pendiente, completada, cancelada, no_asistio)</td>
+  </tr>
+</table>
+
+<h3>Estados de Cita</h3>
+<table>
+  <tr><th>Estado</th><th>Significado</th><th>¿Quién lo asigna?</th></tr>
+  <tr><td><strong>pendiente</strong></td><td>Cita agendada, pendiente de atención</td><td>Paciente o Secretaria al crear</td></tr>
+  <tr><td><strong>completada</strong></td><td>Consulta realizada y registrada en historial</td><td>Médico al atender</td></tr>
+  <tr><td><strong>cancelada</strong></td><td>Cita cancelada por paciente o secretaría</td><td>Paciente o Secretaria</td></tr>
+  <tr><td><strong>no_asistio</strong></td><td>El paciente no se presentó</td><td>Médico</td></tr>
+</table>
+
+<div class="seccion-page"></div>
+
+<!-- 5. ROLES -->
+<h2 id="roles">5. Roles de Usuario</h2>
+
+<table>
+  <tr><th>Rol</th><th>Acceso</th><th>Funciones Principales</th></tr>
+  <tr>
+    <td><span class="badge badge-admin">ADMINISTRADOR</span></td>
+    <td>Total</td>
+    <td>Gestionar usuarios, roles, permisos y especialidades. Ver todas las citas del sistema.</td>
+  </tr>
+  <tr>
+    <td><span class="badge badge-medico">MÉDICO</span></td>
+    <td>Propio</td>
+    <td>Ver agenda propia, atender citas, registrar diagnósticos, consultar historial clínico de pacientes, ver lista de sus pacientes.</td>
+  </tr>
+  <tr>
+    <td><span class="badge badge-secr">SECRETARIA</span></td>
+    <td>Operativo</td>
+    <td>Agendar citas para pacientes, ver citas del día, gestionar horarios de médicos, buscar citas.</td>
+  </tr>
+  <tr>
+    <td><span class="badge badge-paciente">PACIENTE</span></td>
+    <td>Propio</td>
+    <td>Solicitar citas, ver sus citas, cancelar citas pendientes, ver su historial médico.</td>
+  </tr>
+</table>
+
+<h3>Flujo de Inicio de Sesión por Rol</h3>
+<p>Al ingresar credenciales correctas, el sistema detecta el rol del usuario y redirige al panel correspondiente:</p>
+<ul>
+  <li><code>id_rol = "administrador"</code> → <code>HomeAdmin</code></li>
+  <li><code>id_rol = "medico"</code> → <code>HomeMedico</code></li>
+  <li><code>id_rol = "secretaria"</code> → <code>HomeSecretaria</code></li>
+  <li><code>id_rol = "paciente"</code> → <code>HomePaciente</code></li>
+</ul>
+
+<div class="seccion-page"></div>
+
+<!-- 6. HISTORIAS DE USUARIO -->
+<h2 id="historias">6. Historias de Usuario y Funcionamiento</h2>
+
+<!-- 6.1 AUTENTICACIÓN -->
+<h3>6.1 Autenticación — Login y Registro</h3>
+
+<div class="box">
+  <strong>Archivos:</strong> <code>login_screen.dart</code>, <code>register_screen.dart</code>, <code>auth_service.dart</code>
+</div>
+
+<h4>Historia: Como usuario quiero iniciar sesión con email y contraseña</h4>
+<div class="flujo">
+  <p><strong>Cómo funciona:</strong></p>
+  <ul>
+    <li>El usuario ingresa email y contraseña en el formulario de login</li>
+    <li><code>AuthService.loginUsuario()</code> busca en Firestore el documento con ese email</li>
+    <li>Compara el hash SHA-256 de la contraseña ingresada con el almacenado</li>
+    <li>Verifica que <code>estado_cuenta == true</code> (cuentas deshabilitadas no pueden ingresar)</li>
+    <li>Si es válido, carga los permisos del rol con 2 queries paralelas a Firestore</li>
+    <li>Redirige al panel correspondiente según el rol</li>
+  </ul>
+  <p><strong>Validaciones:</strong> Email con @, contraseña mínimo 6 caracteres, cuenta activa</p>
+</div>
+
+<h4>Historia: Como nuevo paciente quiero crear una cuenta</h4>
+<div class="flujo">
+  <ul>
+    <li>Solo disponible para el rol paciente (auto-registro público)</li>
+    <li>Verifica que el email no esté ya registrado</li>
+    <li>Crea 3 documentos en Firestore de forma secuencial: <code>usuarios</code> → <code>pacientes</code> → <code>historial_medico</code></li>
+    <li>Al crearse la cuenta, navega de vuelta al login</li>
+  </ul>
+  <p><strong>Campos requeridos:</strong> Nombre, apellido, email, teléfono, contraseña (×2 para confirmar)</p>
+</div>
+
+<div class="seccion-page"></div>
+
+<!-- 6.2 ADMINISTRADOR -->
+<h3>6.2 Módulo Administrador</h3>
+<div class="box">
+  <strong>Archivos:</strong> <code>home_admin.dart</code>, <code>screens/admin/</code>, <code>rol_service.dart</code>
+</div>
+
+<h4>Historia: Como administrador quiero gestionar usuarios del sistema</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>GestionarUsuariosScreen</code></p>
+  <ul>
+    <li>Lista todos los usuarios con búsqueda por nombre/email y filtro por rol</li>
+    <li>Los usuarios se muestran ordenados alfabéticamente</li>
+    <li><strong>Crear usuario:</strong> Al crear un médico, aparecen campos adicionales (matrícula y especialidad). El sistema crea automáticamente el documento asociado en <code>pacientes</code>, <code>medicos</code> o <code>secretarias</code> según el rol</li>
+    <li><strong>Editar usuario:</strong> Permite cambiar nombre, email, teléfono, rol, estado de cuenta y contraseña (campo opcional)</li>
+    <li><strong>Eliminar usuario:</strong> Elimina el documento de <code>usuarios</code> (los datos relacionados quedan en Firestore)</li>
+    <li><strong>Activar/Desactivar cuenta:</strong> Usuarios con <code>estado_cuenta = false</code> no pueden iniciar sesión</li>
+  </ul>
+</div>
+
+<h4>Historia: Como administrador quiero gestionar roles y permisos</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>GestionarRolesScreen</code></p>
+  <ul>
+    <li>Muestra todos los roles del sistema con sus permisos asignados en chips visuales</li>
+    <li>Permite crear nuevos roles (el ID se genera automáticamente del nombre)</li>
+    <li>Editar nombre y descripción de roles existentes</li>
+    <li>Asignar/quitar permisos mediante checkboxes usando batch write en Firestore</li>
+    <li>Usa <code>RolService</code> con 3 queries paralelas en la carga inicial</li>
+  </ul>
+</div>
+
+<h4>Historia: Como administrador quiero gestionar las especialidades médicas</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>GestionarEspecialidadesScreen</code></p>
+  <ul>
+    <li>CRUD completo de especialidades (Cardiología, Pediatría, etc.)</li>
+    <li>Al intentar eliminar, verifica primero si hay médicos asignados a esa especialidad</li>
+    <li>Si hay médicos, bloquea la eliminación con mensaje de error</li>
+  </ul>
+</div>
+
+<div class="seccion-page"></div>
+
+<!-- 6.3 SECRETARIA -->
+<h3>6.3 Módulo Secretaria</h3>
+<div class="box">
+  <strong>Archivos:</strong> <code>home_secretaria.dart</code>, <code>screens/secretaria/</code>
+</div>
+
+<h4>Historia: Como secretaria quiero agendar una cita para un paciente</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>RegistrarCitaScreen</code> — Stepper de 6 pasos</p>
+  <ol>
+    <li><strong>Buscar Paciente:</strong> Busca en <code>usuarios</code> con rol paciente por nombre o email</li>
+    <li><strong>Especialidad:</strong> Lista de especialidades disponibles</li>
+    <li><strong>Médico:</strong> Médicos filtrados por especialidad seleccionada</li>
+    <li><strong>Fecha:</strong> Calendario con rango desde hoy hasta 90 días</li>
+    <li><strong>Hora:</strong> Slots de 30 minutos disponibles según horario del médico y citas ya existentes</li>
+    <li><strong>Motivo:</strong> Campo de texto obligatorio para describir el motivo</li>
+  </ol>
+  <p>La cita se crea con estado <strong>pendiente</strong> directamente (sin aprobación intermedia).</p>
+</div>
+
+<h4>Historia: Como secretaria quiero ver las citas del día y navegar entre fechas</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>CitasDelDiaScreen</code></p>
+  <ul>
+    <li>Muestra todas las citas de la fecha seleccionada ordenadas por hora</li>
+    <li>Navegación por flechas (día anterior / siguiente) o selector de fecha</li>
+    <li>Cada cita muestra: paciente, médico, hora, estado con color diferenciado</li>
+  </ul>
+</div>
+
+<h4>Historia: Como secretaria quiero gestionar los horarios de los médicos</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>GestionarHorariosScreen</code></p>
+  <ul>
+    <li>Selecciona un médico del dropdown</li>
+    <li>Lista sus bloques horarios agrupados por día de la semana</li>
+    <li><strong>Agregar horario:</strong> Día de la semana + hora inicio + hora fin (con validación inicio &lt; fin)</li>
+    <li><strong>Editar horario:</strong> Modifica los valores del bloque existente</li>
+    <li><strong>Activar/Desactivar:</strong> Switch para habilitar o deshabilitar el bloque sin eliminarlo</li>
+    <li><strong>Eliminar:</strong> Con confirmación previa</li>
+  </ul>
+</div>
+
+<h4>Historia: Como secretaria quiero buscar citas por diferentes criterios</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>BusquedaCitasScreen</code></p>
+  <ul>
+    <li>Filtros: nombre del paciente, fecha específica, estado de la cita</li>
+    <li>Los filtros son acumulativos (se pueden combinar)</li>
+    <li>Botón limpiar para resetear todos los filtros</li>
+  </ul>
+</div>
+
+<div class="seccion-page"></div>
+
+<!-- 6.4 MÉDICO -->
+<h3>6.4 Módulo Médico</h3>
+<div class="box">
+  <strong>Archivos:</strong> <code>home_medico.dart</code>, <code>screens/medico/</code>
+</div>
+
+<h4>Historia: Como médico quiero ver mi agenda de citas</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>AgendaMedicoScreen</code> — 2 pestañas</p>
+  <ul>
+    <li><strong>Pestaña "Hoy":</strong> Citas del día actual con botones "Atender y registrar historial" y "No asistió"</li>
+    <li><strong>Pestaña "Esta Semana":</strong> Citas de la semana actual agrupadas por día. Las citas de hoy o anteriores pendientes muestran el botón de atender; las futuras solo muestran el estado</li>
+    <li>El botón de atender solo aparece cuando la cita tiene estado <strong>pendiente</strong> y la fecha es hoy o anterior</li>
+  </ul>
+</div>
+
+<h4>Historia: Como médico quiero atender una cita y registrar el diagnóstico en el historial</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>MarcarCitaCompletadaScreen</code></p>
+  <p>Al presionar "Atender y registrar historial" desde la agenda, se abre esta pantalla que realiza 4 acciones al confirmar:</p>
+  <ol>
+    <li>Guarda el resultado de la consulta en el campo <code>resultado_consulta</code> de la cita</li>
+    <li>Cambia el estado de la cita a <strong>completada</strong></li>
+    <li>Registra el cambio en <code>trazabilidad_citas</code></li>
+    <li>Crea una nueva entrada en <code>entrada_historial</code> con diagnóstico, tratamiento y notas</li>
+    <li>Envía notificación al paciente (usando el id de usuario correcto, no el id de paciente)</li>
+  </ol>
+  <p><strong>Campos:</strong> Diagnóstico (obligatorio), Tratamiento y Notas adicionales (opcionales)</p>
+</div>
+
+<h4>Historia: Como médico quiero ver la lista de mis pacientes</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>MisPacientesScreen</code></p>
+  <ul>
+    <li>Muestra todos los pacientes que han tenido al menos una cita con este médico</li>
+    <li>Muestra nombre, email, número total de citas y fecha de la última cita</li>
+    <li>Icono de teléfono que muestra el número en un SnackBar</li>
+    <li>Los datos se obtienen a través de <code>MedicoService.obtenerPacientesDelMedico()</code></li>
+  </ul>
+</div>
+
+<h4>Historia: Como médico quiero consultar el historial clínico de cualquier paciente</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>HistorialClinicoScreen</code></p>
+  <ul>
+    <li>Búsqueda de paciente por nombre o email</li>
+    <li>Al seleccionar un paciente, carga todas sus entradas del historial ordenadas del más reciente al más antiguo</li>
+    <li>Cada entrada muestra: fecha, nombre del médico que atendió, diagnóstico, tratamiento y notas</li>
+    <li>Si el paciente no tiene perfil en el sistema, muestra mensaje específico</li>
+    <li>Si no tiene consultas previas, muestra "Sin consultas previas registradas"</li>
+  </ul>
+</div>
+
+<div class="seccion-page"></div>
+
+<!-- 6.5 PACIENTE -->
+<h3>6.5 Módulo Paciente</h3>
+<div class="box">
+  <strong>Archivos:</strong> <code>home_paciente.dart</code>, <code>screens/paciente/</code>
+</div>
+
+<h4>Historia: Como paciente quiero solicitar una cita médica</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>SolicitarCitaScreen</code> — Stepper de 5 pasos</p>
+  <ol>
+    <li><strong>Especialidad:</strong> Selecciona la especialidad médica deseada</li>
+    <li><strong>Médico:</strong> Médicos disponibles para esa especialidad</li>
+    <li><strong>Fecha:</strong> Calendario (desde hoy hasta 90 días)</li>
+    <li><strong>Hora:</strong> Slots de 30 min disponibles (horario del médico menos citas ya ocupadas)</li>
+    <li><strong>Motivo:</strong> Descripción del motivo de consulta (obligatorio)</li>
+  </ol>
+  <p>La cita se registra directamente como <strong>pendiente</strong>. No requiere aprobación de secretaría.</p>
+</div>
+
+<h4>Historia: Como paciente quiero ver mis citas y filtrarlas por estado</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>MisCitasScreen</code></p>
+  <ul>
+    <li>Lista de todas sus citas ordenadas de más reciente a más antigua</li>
+    <li>Filtros horizontales: Todas, Pendientes, Completadas, Canceladas, No asistí</li>
+    <li>Las citas en estado <strong>pendiente</strong> muestran el botón "Cancelar"</li>
+  </ul>
+</div>
+
+<h4>Historia: Como paciente quiero cancelar una cita</h4>
+<div class="flujo">
+  <p><strong>Diálogo:</strong> <code>CancelarCitaDialog</code></p>
+  <ul>
+    <li>Solo disponible para citas en estado <strong>pendiente</strong></li>
+    <li>Campo de texto opcional para describir el motivo de cancelación</li>
+    <li>Cambia el estado a <strong>cancelada</strong> y notifica al médico de la cita</li>
+  </ul>
+</div>
+
+<h4>Historia: Como paciente quiero ver mi historial médico</h4>
+<div class="flujo">
+  <p><strong>Pantalla:</strong> <code>MiHistorialScreen</code></p>
+  <ul>
+    <li>Muestra todas las entradas del historial ordenadas del más reciente al más antiguo</li>
+    <li>Cada entrada muestra fecha, nombre del médico, diagnóstico, tratamiento y notas</li>
+    <li>Si no tiene consultas previas, muestra mensaje informativo</li>
+  </ul>
+</div>
+
+<div class="seccion-page"></div>
+
+<!-- 6.6 NOTIFICACIONES -->
+<h3>6.6 Sistema de Notificaciones</h3>
+<div class="box">
+  <strong>Archivos:</strong> <code>notificacion_service.dart</code>, <code>notificaciones_screen.dart</code>, <code>campana_notificaciones.dart</code>
+</div>
+
+<p>Todos los roles tienen acceso al sistema de notificaciones a través del ícono de campana en el AppBar.</p>
+
+<h4>¿Cuándo se generan notificaciones?</h4>
+<table>
+  <tr><th>Evento</th><th>Quién recibe la notificación</th></tr>
+  <tr><td>Paciente cancela una cita</td><td>El médico de esa cita</td></tr>
+  <tr><td>Secretaria acepta una solicitud</td><td>El paciente</td></tr>
+  <tr><td>Secretaria rechaza una solicitud</td><td>El paciente</td></tr>
+  <tr><td>Médico completa una consulta</td><td>El paciente</td></tr>
+</table>
+
+<h4>Cómo funciona la campana</h4>
+<ul>
+  <li>Usa un <strong>Stream en tiempo real</strong> de Firestore para contar las notificaciones no leídas</li>
+  <li>El badge rojo muestra el número de no leídas y desaparece cuando llega a 0</li>
+  <li>Al tocar una notificación en la pantalla, se marca como leída y desaparece del contador</li>
+  <li>Las notificaciones se muestran ordenadas de más reciente a más antigua</li>
+</ul>
+
+<!-- 6.7 MI PERFIL -->
+<h3>6.7 Mi Perfil</h3>
+<div class="box">
+  <strong>Archivo:</strong> <code>mi_perfil_screen.dart</code>
+</div>
+<ul>
+  <li>Disponible para todos los roles</li>
+  <li>En modo visualización: campos de solo lectura con fondo gris</li>
+  <li>Botón "Editar" en el AppBar activa el modo edición</li>
+  <li>Permite cambiar nombre, apellido, email, teléfono y contraseña (opcional)</li>
+  <li>Al cambiar el email, verifica que no esté en uso por otro usuario</li>
+  <li>Muestra el rol del usuario como chip de color</li>
+</ul>
+
+<div class="seccion-page"></div>
+
+<!-- 7. FLUJOS PRINCIPALES -->
+<h2 id="flujos">7. Flujos Principales del Sistema</h2>
+
+<h3>Flujo de Disponibilidad de Horarios</h3>
+<p>Cuando un paciente o secretaria quiere ver las horas disponibles de un médico para una fecha:</p>
+<div class="flujo">
+  <ol>
+    <li>Se obtiene el día de la semana de la fecha seleccionada (1=Lunes…7=Domingo)</li>
+    <li>Se consultan los bloques de horario del médico para ese día (colección <code>horarios_medico</code>) con estado activo</li>
+    <li>Si no hay bloques activos, retorna lista vacía → "No hay horarios disponibles"</li>
+    <li>Para cada bloque, se generan slots de 30 minutos entre hora inicio y hora fin</li>
+    <li>Se obtienen todas las citas del médico y se filtran en cliente por la fecha seleccionada</li>
+    <li>Las citas con estado <code>cancelada</code> o <code>no_asistio</code> NO se cuentan como ocupadas</li>
+    <li>Se eliminan del listado los slots ya ocupados</li>
+    <li>Se retornan los slots restantes para que el usuario elija</li>
+  </ol>
+</div>
+
+<h3>Flujo de Trazabilidad de Citas</h3>
+<p>Cada vez que cambia el estado de una cita, <code>TrazabilidadService</code> registra automáticamente:</p>
+<ul>
+  <li>ID de la cita afectada</li>
+  <li>ID del usuario que realizó el cambio</li>
+  <li>Estado anterior y estado nuevo</li>
+  <li>Motivo del cambio</li>
+  <li>Fecha y hora exacta del cambio</li>
+</ul>
+<p>Esto permite auditar completamente el ciclo de vida de cada cita.</p>
+
+<h3>Flujo de Creación de Historial al Registrar Consulta</h3>
+<div class="flujo">
+  <ol>
+    <li>Médico presiona "Atender y registrar historial" en su agenda</li>
+    <li>Completa diagnóstico (obligatorio), tratamiento y notas</li>
+    <li>Al confirmar: se actualiza el resultado en la cita, cambia estado a "completada"</li>
+    <li>Se busca el historial médico del paciente (por id_paciente en <code>historial_medico</code>)</li>
+    <li>Si no existe historial, se crea uno automáticamente</li>
+    <li>Se agrega una nueva <code>entrada_historial</code> con todos los datos clínicos</li>
+    <li>Se actualiza el timestamp <code>actualizado_en</code> del historial</li>
+    <li>Se notifica al paciente con el ID de usuario correcto (no el ID de documento paciente)</li>
+  </ol>
+</div>
+
+<div class="seccion-page"></div>
+
+<!-- 8. CORRECCIONES -->
+<h2 id="bugs">8. Correcciones y Mejoras Aplicadas</h2>
+
+<h3>Bugs Críticos Corregidos</h3>
+<table>
+  <tr><th>#</th><th>Problema</th><th>Solución</th></tr>
+  <tr>
+    <td>1</td>
+    <td>Cuentas deshabilitadas podían iniciar sesión</td>
+    <td>Se agregó verificación de <code>estado_cuenta == false</code> antes de retornar el usuario</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Las notificaciones se enviaban al ID de documento de paciente (incorrecto) en vez del ID de usuario</td>
+    <td>Se creó <code>obtenerIdUsuarioPorPaciente()</code> y <code>obtenerIdUsuarioPorMedico()</code> para resolver el ID correcto antes de notificar</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Al cancelar una cita, la notificación llegaba al mismo paciente que canceló (no al médico)</td>
+    <td>Se corrigió para notificar al médico de la cita resolviendo su ID de usuario</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>El admin creaba usuarios con rol "médico" sin crear el documento en <code>medicos</code></td>
+    <td>Al crear desde admin, se detecta el rol y se crean los documentos asociados (paciente+historial, medico, o secretaria)</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>No se mostraban horarios disponibles aunque el médico tuviera configurados</td>
+    <td>La query de citas existentes combinaba <code>where</code>+rango en Firestore (requería índice compuesto inexistente). Se movió el filtro de fecha al cliente</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Las citas del paciente no se mostraban en "Mis Citas"</td>
+    <td>Mismo problema de índices compuestos en todas las queries de <code>CitaService</code>. Se eliminaron los <code>orderBy</code> de las queries y se ordenó en cliente</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>El historial del médico y del paciente no cargaba entradas</td>
+    <td><code>obtenerEntradas()</code> usaba <code>where</code>+<code>orderBy</code> (índice compuesto). Se quitó el <code>orderBy</code> de Firestore y se ordenó en cliente</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>"Mis Pacientes" mostraba la cita más ANTIGUA como "última cita"</td>
+    <td>Se cambió <code>citasPaciente.first</code> por <code>citasPaciente.last</code></td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>Los campos <code>idMedico</code> del modelo de historial se sobrescribían con el nombre del médico</td>
+    <td>Se separó en un <code>Map&lt;String, String&gt; _nombresMedicos</code> para no contaminar el modelo</td>
+  </tr>
+  <tr>
+    <td>10</td>
+    <td>El botón "¿Olvidaste tu contraseña?" no hacía nada</td>
+    <td>Se implementó un diálogo informativo indicando contactar al administrador</td>
+  </tr>
+  <tr>
+    <td>11</td>
+    <td>Motivo de consulta vacío permitido al crear cita</td>
+    <td>Se agregó validación antes de proceder al envío</td>
+  </tr>
+  <tr>
+    <td>12</td>
+    <td>El dropdown de rol en "Crear Usuario" crasheaba si el rol 'paciente' no existía</td>
+    <td>Se cambió el valor inicial a <code>_rolesNombres.keys.first</code></td>
+  </tr>
+  <tr>
+    <td>13</td>
+    <td>Cambiar email en el perfil permitía duplicados</td>
+    <td>Se agregó verificación de unicidad del email antes de guardar</td>
+  </tr>
+  <tr>
+    <td>14</td>
+    <td><code>cambiarEstadoCita()</code> no verificaba si el documento existía antes de actualizarlo</td>
+    <td>Se agregó <code>if (!doc.exists) return;</code></td>
+  </tr>
+  <tr>
+    <td>15</td>
+    <td>7 instancias de <code>use_build_context_synchronously</code> en diálogos async</td>
+    <td>Se agregó <code>if (!ctx.mounted) return;</code> antes de cada uso del contexto post-async</td>
+  </tr>
+  <tr>
+    <td>16</td>
+    <td>8 usos de API deprecada (<code>value:</code> en DropdownButtonFormField)</td>
+    <td>Se reemplazaron por <code>initialValue:</code></td>
+  </tr>
+  <tr>
+    <td>17</td>
+    <td><code>print()</code> en producción en auth_service</td>
+    <td>Se reemplazó por <code>debugPrint()</code></td>
+  </tr>
+  <tr>
+    <td>18</td>
+    <td>El historial no se creaba si el admin agregaba un paciente</td>
+    <td><code>agregarEntrada()</code> ahora crea automáticamente el historial si no existe</td>
+  </tr>
+  <tr>
+    <td>19</td>
+    <td>La agenda del médico hacía 7 queries secuenciales para la semana</td>
+    <td>Se mantiene el esquema pero cada query ya es eficiente al filtrar en cliente</td>
+  </tr>
+  <tr>
+    <td>20</td>
+    <td>Cast inseguro en <code>horario_service.dart</code> podía crashear con datos nulos</td>
+    <td>Se cambió a <code>(data['hora_inicio'] as String?) ?? ''</code> con validación de vacío</td>
+  </tr>
+</table>
+
+<h3>Estados de Cita Eliminados</h3>
+<p>Los estados <code>solicitado</code>, <code>confirmada</code> y <code>en_curso</code> fueron eliminados porque:</p>
+<ul>
+  <li><code>solicitado</code>: El sistema de horarios disponibles ya previene conflictos, por lo que no es necesaria la aprobación de secretaría</li>
+  <li><code>confirmada</code> y <code>en_curso</code>: Nunca se asignaban desde ninguna parte del código</li>
+</ul>
+<p>Las citas ahora pasan directamente a estado <strong>pendiente</strong> al crearse.</p>
+
+<h3>Mejoras de Rendimiento y Arquitectura</h3>
+<table>
+  <tr><th>Área</th><th>Mejora Aplicada</th></tr>
+  <tr><td>Login (permisos)</td><td>De N+1 queries secuenciales → 2 queries paralelas con <code>Future.wait</code></td></tr>
+  <tr><td>Nombres de médicos</td><td>De N queries secuenciales → paralelas con <code>Future.wait</code></td></tr>
+  <tr><td>Modelos de datos</td><td>Extracción de <code>FirestoreUtils</code> para parseo de Timestamps (eliminado código duplicado en 8 modelos)</td></tr>
+  <tr><td>Formateo de fechas</td><td>Centralizado en <code>AppDateUtils</code> (antes duplicado en 8+ archivos)</td></tr>
+  <tr><td>Pantallas Home</td><td><code>MenuOpcionCard</code> y <code>CampanaNotificaciones</code> reemplazaron métodos idénticos en los 4 paneles</td></tr>
+  <tr><td>Historial clínico</td><td><code>EntradaHistorialCard</code> reutilizable (antes duplicado entre médico y paciente)</td></tr>
+  <tr><td>Búsqueda de pacientes</td><td><code>BusquedaPacienteWidget</code> reutilizable (antes duplicado en 2 pantallas)</td></tr>
+  <tr><td>Acceso a Firestore</td><td>Eliminado acceso directo desde pantallas → todas las queries van por servicios</td></tr>
+  <tr><td>Servicios sin try-catch</td><td>6 servicios ahora tienen manejo de errores uniforme</td></tr>
+  <tr><td><code>toMap()</code> en modelos</td><td>Corregido: <code>actualizadoEn == null</code> ya retorna <code>null</code> en vez de <code>Timestamp.now()</code> falso</td></tr>
+  <tr><td>Estados vacíos</td><td><code>EmptyStateWidget</code> reutilizable reemplazó ~15 bloques idénticos</td></tr>
+  <tr><td>RolService</td><td>Creado para centralizar toda la lógica de roles (antes en las pantallas directamente)</td></tr>
+</table>
+
+<div class="seccion-page"></div>
+
+<!-- RESUMEN FINAL -->
+<h2>Resumen Final</h2>
+
+<table>
+  <tr><th>Métrica</th><th>Valor</th></tr>
+  <tr><td>Archivos Dart totales</td><td>~55 archivos</td></tr>
+  <tr><td>Colecciones Firestore</td><td>15 colecciones</td></tr>
+  <tr><td>Roles de usuario</td><td>4 (Admin, Médico, Secretaria, Paciente)</td></tr>
+  <tr><td>Pantallas</td><td>~20 pantallas</td></tr>
+  <tr><td>Servicios</td><td>11 servicios</td></tr>
+  <tr><td>Widgets reutilizables</td><td>7 widgets</td></tr>
+  <tr><td>Utilidades</td><td>2 clases de utilidad</td></tr>
+  <tr><td>Bugs corregidos</td><td>20 bugs críticos/moderados</td></tr>
+  <tr><td>Issues de dart analyze</td><td>0 (proyecto limpio)</td></tr>
+  <tr><td>Plataformas soportadas</td><td>Android, iOS, Web, Windows</td></tr>
+</table>
+
+<br><br>
+<p style="text-align:center; color:#888; font-size:9pt;">
+  Documentación generada el 29 de junio de 2026 &nbsp;|&nbsp; Sistema de Gestión de Consultorio Médico v1.0
+</p>
+
+</body>
+</html>
